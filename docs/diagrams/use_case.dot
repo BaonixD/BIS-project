@@ -1,0 +1,43 @@
+digraph UseCase {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.22, ranksep=1.1, pad=0.3, bgcolor="white", label="TulparTaxi — Use-case diagram", labelloc=t, fontsize=20];
+  node  [fontname="Helvetica", fontsize=12];
+  edge  [arrowhead=none, color="#475569", penwidth=1.1];
+
+  passenger [shape=none, image="actor.png", label="Passenger", labelloc=b, height=1.25, width=0.9, fixedsize=true, imagepos=tc];
+  driver    [shape=none, image="actor.png", label="Driver",    labelloc=b, height=1.25, width=0.9, fixedsize=true, imagepos=tc];
+  admin     [shape=none, image="actor.png", label="Admin",     labelloc=b, height=1.25, width=0.9, fixedsize=true, imagepos=tc];
+
+  google [shape=box, style="rounded,filled", fillcolor="#f1f5f9", color="#94a3b8", label="«system»\nGoogle Sign-In"];
+  kaspi  [shape=box, style="rounded,filled", fillcolor="#f1f5f9", color="#94a3b8", label="«system»\nKaspi payment link"];
+  gemini [shape=box, style="rounded,filled", fillcolor="#f1f5f9", color="#94a3b8", label="«system»\nGemini AI assistant"];
+
+  subgraph cluster_sys {
+    label="TulparTaxi system"; fontsize=15; style="rounded"; color="#0f766e"; penwidth=1.6;
+    node [shape=ellipse, style=filled, fillcolor="#ecfdf5", color="#0f766e", width=2.6];
+    uc_reg    [label="Register / sign in"];
+    uc_lang   [label="Change language\n(RU / KZ / EN)"];
+    uc_search [label="Search address"];
+    uc_quote  [label="Compare 4 tariffs\nand order a ride"];
+    uc_pay    [label="Pay by cash or Kaspi"];
+    uc_rate   [label="Rate the ride"];
+    uc_hist   [label="View ride history\nand receipt"];
+    uc_ach    [label="View achievements,\nXP and level"];
+    uc_support[label="Chat with support"];
+    uc_online [label="Go online / offline"];
+    uc_accept [label="Accept or reject\nan offer"];
+    uc_life   [label="Arrive, start and\ncomplete the ride"];
+    uc_docs   [label="Upload ID and\nlicense (PDF)"];
+    uc_appr   [label="Review documents\nand approve driver"];
+    uc_users  [label="Search and block users"];
+    uc_rides  [label="Monitor all rides"];
+    uc_tickets[label="Answer support tickets"];
+  }
+
+  passenger -> {uc_reg uc_lang uc_search uc_quote uc_pay uc_rate uc_hist uc_ach uc_support};
+  {uc_reg uc_lang uc_online uc_accept uc_life uc_docs uc_support uc_ach} -> driver;
+  {uc_appr uc_users uc_rides uc_tickets} -> admin;
+  uc_reg -> google [style=dashed];
+  uc_pay -> kaspi  [style=dashed];
+  uc_support -> gemini [style=dashed];
+  uc_quote -> uc_search [style=dashed, arrowhead=vee, label="«include»", fontsize=10, fontcolor="#475569", constraint=false];
+}

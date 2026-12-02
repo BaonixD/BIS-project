@@ -1,0 +1,24 @@
+digraph Arch {
+  graph [rankdir=LR, fontname="Helvetica", pad=0.3, nodesep=0.35, ranksep=0.8, label="TulparTaxi — Architecture", labelloc=t, fontsize=20];
+  node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#334155"];
+  user [label="Passenger / Driver / Admin\n(phone or desktop browser)", shape=box, fillcolor="#fff7ed", color="#c2410c"];
+  subgraph cluster_docker { label="One Docker image (deployed on Dokploy)"; style="rounded,dashed"; color="#64748b"; fontsize=13;
+    fe [label="Frontend\nReact 19 + TypeScript + Vite\nTailwind, shadcn/ui, Leaflet/MapLibre\ni18n RU / KZ / EN · PWA", fillcolor="#eff6ff", color="#1d4ed8"];
+    be [label="Backend REST API\nPython 3.12 + FastAPI\nmodules: auth, rides, drivers, payments,\nratings, documents, support, admin,\nbonuses, achievements, geo", fillcolor="#ecfdf5", color="#0f766e"];
+    db [label="SQLite database\nSQLAlchemy 2 + Alembic migrations", shape=cylinder, fillcolor="#fefce8", color="#a16207"];
+    files [label="Private file storage\n(driver PDF documents)", shape=folder, fillcolor="#fefce8", color="#a16207"];
+  }
+  osrm [label="OSRM route server\n(Docker, Almaty map)"];
+  mapbox [label="Mapbox Directions\n(traffic-aware ETA)"];
+  nomi [label="Nominatim\n(address search)"];
+  google [label="Google Identity\n(sign-in)"];
+  gemini [label="Gemini API\n(support assistant)"];
+  kaspi [label="Kaspi payment link\n(simulated)"];
+  user -> fe [label="HTTPS"];
+  fe -> be [label="REST JSON\n(OpenAPI types,\ncookie session + CSRF)"];
+  be -> db [label="SQL"];
+  be -> files;
+  be -> osrm [label="route"]; be -> mapbox [label="route + traffic"]; be -> google [label="verify token"]; be -> gemini [label="AI reply"];
+  fe -> nomi [label="geocoding"]; fe -> kaspi [label="pay link"];
+}
