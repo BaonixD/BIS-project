@@ -1,36 +1,37 @@
 # TulparTaxi
 
+TulparTaxi is a taxi application for Almaty. We developed it for the Basics of Information Systems course.
 
-A taxi app for Almaty, built by our team as a course project for Basics of Information Systems.
+Passengers select a route and compare four tariffs. Drivers receive ride offers and manage accepted rides. An administrator reviews driver documents and manages accounts.
 
-Passengers choose where to go, compare prices across four tariffs, and pay in cash or through Kaspi. The nearest free driver gets the order and has 30 seconds to accept it. After the ride, both sides rate each other. An admin approves new drivers and can see all rides.
+The application includes arrival estimates, Google sign-in, an AI support chat, and ride achievements. The interface supports Russian, Kazakh, and English.
 
-Drivers can upload their ID and license as private PDFs for admin review. Profiles show ride achievements, and passengers and drivers can contact support inside the app. Passengers also see updated pickup and arrival estimates. See the [feature guide](docs/service-expansion.md).
+Kaspi payment is simulated for this course project.
 
-This is a student project, so the Kaspi payment is only simulated: no real money moves.
+See the [feature guide](docs/service-expansion.md) for more information.
 
 ## Team
 
 | Name | Student ID |
 | --- | --- |
-| Ilyas Amzekhan | 24B031647 |
-| Aruzhan Nagizbekova | 24B031916 |
-| Amir Bakhytzhan | 24B031694 |
-| Aknur Abdimailk | 24B032174 |
-| Yenglik Aman | 24B031635 |
+| Nagizbekova Aruzhan | 24B031916 |
+| Amzekhan Ilyas | 24B031647 |
+| Bakhytzhan Amir | 24B031694 |
+| Aman Yenglik | 24B031635 |
+| Aknur Abdimalik | 24B032174 |
 
 ## Before you start
 
-You'll need:
+Install these tools before the first setup.
 
 - [uv](https://docs.astral.sh/uv/) for Python
 - [Node.js](https://nodejs.org/) 20 or newer
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/), running. We use it only for the map routes.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) for the local OSRM route server
 - [osmium-tool](https://osmcode.org/osmium-tool/): `brew install osmium-tool` on a Mac
 
 ## Run it
 
-Clone the repo and open it in a terminal. The first setup takes a few minutes, because it downloads the map of Kazakhstan and cuts out Almaty.
+Clone the repository and open its folder in a terminal. The route setup downloads map data for Kazakhstan and extracts the Almaty area.
 
 **1. Set up the backend**
 
@@ -64,7 +65,7 @@ npm run dev
 
 Now open <http://localhost:5173>.
 
-Next time, you only need steps 3 and 4. Just make sure Docker Desktop is open.
+For later runs, start Docker Desktop and the OSRM container. Then complete steps 3 and 4.
 
 ## Try a ride
 
@@ -76,25 +77,26 @@ Log in with one of the demo accounts. The password is the one you set in step 1.
 | Driver | `demo_driver_1` |
 | Admin | `demo_admin` |
 
-To see a full ride, you need both sides at once:
+Use two browser windows to demonstrate a ride.
 
-1. Open a private window, log in as `demo_driver_1`, and go online.
-2. In your normal window, log in as `demo_passenger_1`, pick a destination, choose the Economy tariff, and order.
-3. Accept the order in the driver window and take the ride through to the end.
+1. Open a private window. Log in as `demo_driver_1` and go online.
+2. In the other window, log in as `demo_passenger_1`. Select a destination and the Economy tariff. Order the ride.
+3. Accept the order in the driver window. Complete each ride stage.
 
-The interface supports Russian, Kazakh and English. Choose a language on the sign-in page, in your profile or in the desktop header; your choice is saved.
+Select a language on the sign-in page, in your profile, or in the desktop header. The application saves your selection.
 
-The app is built for phones first. On a computer, it looks best in your browser's device view.
+The interface supports phone and desktop screens.
 
-**Good to know:** the Kaspi option only shows up if you add a Kaspi link to `.env`, and "Continue with Google" only shows up if you add a Google client ID. Everything else works without them.
-
+Add a Kaspi link to `.env` to enable the Kaspi option. Add a Google client ID to enable Google sign-in.
 
 ## Deploy
 
-One Docker image (frontend + API) for Dokploy, data on a SQLite volume: [deploy guide](docs/deploy-dokploy.md) (in Russian).
+The Dokploy deployment uses one Docker image for the frontend and API. A volume stores the SQLite database.
+
+See the [deployment guide](docs/deploy-dokploy.md) in Russian.
 
 ## More
 
-Want the technical details? See the [developer guide](docs/development.md) (in Russian).
+See the [developer guide](docs/development.md) for technical details in Russian.
 
-Маршруты с дорожной ситуацией через Mapbox: [настройка](docs/development.md#mapbox-маршрут-и-прогноз-с-дорожной-ситуацией), [план](docs/plans/mapbox-eta.md), [реальная проверка](docs/reports/mapbox-eta.md).
+Mapbox provides route estimates with available traffic information. See the [integration plan](docs/plans/mapbox-eta.md) and [API verification report](docs/reports/mapbox-eta.md).
