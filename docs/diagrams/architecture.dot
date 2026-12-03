@@ -14,7 +14,7 @@ digraph Arch {
   nomi [label="Nominatim\n(address search)"];
   google [label="Google Identity\n(sign-in)"];
   gemini [label="Gemini API\n(support assistant)"];
-  kaspi [label="Kaspi payment link\n(simulated)"];
+  kaspi [label="Kaspi payment link"];
   user -> fe [label="HTTPS"];
   fe -> be [label="REST JSON\n(OpenAPI types,\ncookie session + CSRF)"];
   be -> db [label="SQL"];

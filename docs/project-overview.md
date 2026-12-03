@@ -27,7 +27,7 @@ To develop a web-based taxi ordering system for Almaty that connects passengers,
 
 | Strengths | Weaknesses |
 | --- | --- |
-| Fixed price for 4 tariffs before ordering | No real drivers or real payments yet (Kaspi is simulated) |
+| Fixed price for 4 tariffs before ordering | No real drivers yet: the system works with demo data |
 | Three languages: Russian, Kazakh, English | SQLite and one server process limit the load |
 | Traffic-aware arrival time (Mapbox) with OSRM fallback | Web app (PWA) only, no native mobile app |
 | Large automated test suite (pytest, Vitest, Playwright) | Status updates use polling, not WebSockets |
