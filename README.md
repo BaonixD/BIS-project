@@ -1,5 +1,12 @@
 # TulparTaxi
 
+| Course information | Details |
+| --- | --- |
+| Course | Basics of Information Systems |
+| Lecture | Thursday, 08:00-11:00 |
+| Group | 13 |
+| Team | TulparTaxi |
+
 TulparTaxi is a taxi application for Almaty. We developed it for the Basics of Information Systems course.
 
 Passengers select a route and compare four tariffs. Drivers receive ride offers and manage accepted rides. An administrator reviews driver documents and manages accounts.
@@ -10,15 +17,24 @@ Kaspi payment is simulated for this course project.
 
 See the [feature guide](docs/service-expansion.md) for more information.
 
+## Component status
+
+| Component | Status | Implementation |
+| --- | --- | --- |
+| 5+ functions | Works | Ride ordering, tariff selection, driver assignment, ride tracking, ratings, document review, and support. |
+| Multi-language | Works | Russian, Kazakh, and English interfaces with a saved language selection. |
+| Search | Works | Address search for passengers and search filters for administrators. |
+| Admin panel | Works | Driver approval, document review, account management, and ride lists. |
+
 ## Team
 
-| Name | Student ID |
+| Student ID | GitHub |
 | --- | --- |
-| Nagizbekova Aruzhan | 24B031916 |
-| Amzekhan Ilyas | 24B031647 |
-| Bakhytzhan Amir | 24B031694 |
-| Aman Yenglik | 24B031635 |
-| Aknur Abdimalik | 24B032174 |
+| 24B031916 | [ngzaaruu](https://github.com/ngzaaruu) |
+| 24B031647 | [BaonixD](https://github.com/BaonixD) |
+| 24B031694 | [W1dyy](https://github.com/W1dyy) |
+| 24B031635 | [enlikaman](https://github.com/enlikaman) |
+| 24B032174 | [aknurabdimalik](https://github.com/aknurabdimalik) |
 
 ## Before you start
 
